@@ -1,0 +1,113 @@
+/* Custom Styles for Aurelia Beau Portfolio */
+
+/* Base overrides */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FAF6EE; /* cream-100 */
+  color: #301F12; /* brown-950 */
+  font-family: "Montserrat", "Sarabun", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Selection style */
+::selection {
+  background-color: #F2E5D5; /* brown-200 */
+  color: #301F12; /* brown-950 */
+}
+
+h1, h2, h3, h4, h5, h6, .font-serif {
+  font-family: "Cinzel", "Noto Serif Thai", serif;
+}
+
+/* Custom thin scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF4EB; /* brown-100 */
+}
+::-webkit-scrollbar-thumb {
+  background: #D4AF37; /* Gold */
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B58B67; /* brown-500 */
+}
+
+/* Reveal animations on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1.2s cubic-bezier(0.215, 0.610, 0.355, 1);
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom Cursor on Desktop */
+@media (min-width: 1024px) {
+  .custom-cursor {
+    width: 24px;
+    height: 24px;
+    border: 1px solid #D4AF37;
+    border-radius: 50%;
+    position: fixed;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+    transition: width 0.3s, height 0.3s, background-color 0.3s;
+  }
+  .custom-cursor-dot {
+    width: 4px;
+    height: 4px;
+    background-color: #D4AF37;
+    border-radius: 50%;
+    position: fixed;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+  }
+  .hover-link:hover ~ .custom-cursor {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(212, 175, 55, 0.1);
+    border-color: #D4AF37;
+  }
+}
+
+/* Before/After Slider Range Input custom styles to override defaults */
+.before-after-slider input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  outline: none;
+}
+
+.before-after-slider input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 40px;
+  height: 100vh;
+  cursor: ew-resize;
+  background: transparent;
+}
+
+.before-after-slider input[type="range"]::-moz-range-thumb {
+  width: 40px;
+  height: 100vh;
+  cursor: ew-resize;
+  background: transparent;
+  border: none;
+}
+
+/* Glassmorphism style for luxury counter brands & cards */
+.glass-effect {
+  background: rgba(250, 246, 238, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}

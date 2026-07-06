@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brown & Gold Luxury Color Palette Visualizer</title>
+  <meta name="description" content="เครื่องมือจำลองคู่สี น้ำตาล-ทอง ระดับลักชัวรี และสีที่เข้าคู่กันสำหรับแบรนด์และงานดีไซน์">
+  
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Montserrat"', '"Sarabun"', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Premium styling & variables */
+    :root {
+      --p-brown: #3E2723;
+      --p-gold: #D4AF37;
+      --accent: #0F5257;
+      --bg-neutral: #FAF6EE;
+      --bg-card: #FFFFFF;
+      --text: #1F1E1D;
+    }
+
+    body {
+      font-family: "Montserrat", "Sarabun", sans-serif;
+      background: radial-gradient(circle at top right, #1F1510, #0E0704);
+      color: #F5ECE1;
+      min-height: 100vh;
+    }
+
+    .font-serif {
+      font-family: "Playfair Display", serif;
+    }
+
+    /* Live preview transition overrides */
+    .preview-container * {
+      transition: background-color 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
+                  border-color 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
+                  color 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                  fill 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                  stroke 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Golden Glow Effects */
+    .gold-glow {
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+    }
+    .gold-glow-hover:hover {
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+      transform: translateY(-2px);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0E0704;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8B5A2B;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+
+    /* Glassmorphism card */
+    .glass-card {
+      background: rgba(30, 20, 15, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+    }
+    
+    /* Interactive Color Swatch Hover Effect */
+    .color-swatch-hover:hover .copy-btn {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="relative overflow-x-hidden pb-20">
+
+  <!-- Background Decorative Orbs -->
+  <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-yellow-600/10 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+  <div class="absolute bottom-1/4 left-0 w-[400px] h-[400px] bg-amber-950/20 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+
+  <!-- Main Container -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+    
+    <!-- Navigation Back Link -->
+    <div class="mb-8 flex items-center justify-between">
+      <a href="index.html" class="inline-flex items-center gap-2 text-amber-200/80 hover:text-[#D4AF37] transition-colors font-medium">
+        <i class="fa-solid fa-arrow-left"></i> กลับสู่หน้าแรก Portfolio
+      </a>
+      <span class="text-xs uppercase tracking-widest text-amber-200/40">Luxury Branding Tool</span>
+    </div>
+
+    <!-- Header Section -->
+    <header class="text-center mb-16 relative">
+      <div class="inline-block px-3 py-1 border border-[#D4AF37]/30 rounded-full bg-amber-500/5 text-[#D4AF37] text-xs uppercase tracking-widest mb-4">
+        Premium Color Theory
+      </div>
+      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-light tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-[#F3EAD8] via-[#D4AF37] to-[#8B5A2B] mb-4">
+        Brown & Gold Palette
+      </h1>
+      <p class="max-w-2xl mx-auto text-amber-100/70 text-sm sm:text-base font-light leading-relaxed">
+        สำรวจชุดคู่สีระดับพรีเมียมที่รังสรรค์ขึ้นรอบๆ สีหลักอย่าง <span class="text-[#D4AF37] font-medium">"สีน้ำตาล" (Brown)</span> และ <span class="text-[#D4AF37] font-medium">"สีทอง" (Gold)</span> 
+        ซึ่งสื่อถึงความหรูหรา อบอุ่น และคลาสสิก พร้อมระบบจำลองการนำไปใช้งานจริง (Live Visualizer)
+      </p>
+    </header>
+
+    <!-- Grid Layout: Sidebar Palette Selector & Main Live Preview -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Left side: Palette List (5 columns on desktop) -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="glass-card rounded-2xl p-6 shadow-xl">
+          <h2 class="font-serif text-2xl font-normal text-amber-100 mb-2 flex items-center gap-3 border-b border-[#D4AF37]/20 pb-4">
+            <i class="fa-solid fa-palette text-[#D4AF37]"></i> เลือกชุดคู่สีแนะนำ
+          </h2>
+          
+          <div class="space-y-4 mt-4" id="palette-list">
+            <!-- Palette Cards are dynamically generated or coded to allow interaction -->
+            
+            <!-- Palette 1: Classic Royal Green -->
+            <button onclick="applyPalette(0)" id="btn-p0" class="w-full text-left p-4 rounded-xl border border-[#D4AF37]/30 bg-amber-950/20 hover:bg-amber-950/40 transition-all duration-300 group ring-2 ring-[#D4AF37] ring-offset-2 ring-offset-[#0E0704]">
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-serif text-lg font-medium text-amber-100 group-hover:text-[#D4AF37] transition-colors">1. Royal Emerald Luxury</span>
+                <span class="text-xs bg-[#0F5257]/30 text-teal-300 px-2 py-0.5 rounded border border-[#0F5257]">ลักชัวรีร่วมสมัย</span>
+              </div>
+              <p class="text-xs text-amber-100/50 mb-3">เมื่อสีเขียวมรกตเข้ามาช่วยขับเน้นสีน้ำตาลเข้มและสีทองให้แลดูมีระดับ สง่างาม ดั่งเครื่องประดับชั้นสูง</p>
+              <div class="flex h-10 w-full rounded-lg overflow-hidden border border-white/5">
+                <div class="w-1/5 h-full bg-[#3E2723] hover:scale-110 transition-transform" title="Deep Chocolate: #3E2723"></div>
+                <div class="w-1/5 h-full bg-[#D4AF37] hover:scale-110 transition-transform" title="Classic Gold: #D4AF37"></div>
+                <div class="w-1/5 h-full bg-[#0F5257] hover:scale-110 transition-transform" title="Emerald Green: #0F5257"></div>
+                <div class="w-1/5 h-full bg-[#FAF6EE] hover:scale-110 transition-transform" title="Warm Cream: #FAF6EE"></div>
+                <div class="w-1/5 h-full bg-[#1F1E1D] hover:scale-110 transition-transform" title="Charcoal: #1F1E1D"></div>
+              </div>
+            </button>
+
+            <!-- Palette 2: Dusty Rose Romantic -->
+            <button onclick="applyPalette(1)" id="btn-p1" class="w-full text-left p-4 rounded-xl border border-white/5 bg-amber-950/5 hover:bg-amber-950/40 transition-all duration-300 group">
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-serif text-lg font-medium text-amber-100 group-hover:text-[#D4AF37] transition-colors">2. Rose Gold Romance</span>
+                <span class="text-xs bg-rose-500/10 text-rose-300 px-2 py-0.5 rounded border border-rose-500/20">อ่อนหวาน พรีเมียม</span>
+              </div>
+              <p class="text-xs text-amber-100/50 mb-3">สีชมพูหม่นและชมพูพาสเทล สร้างความอ่อนหวาน ทันสมัย อ่อนโยน เข้ากันได้ยอดเยี่ยมในสไตล์บิวตี้และงานวิวาห์</p>
+              <div class="flex h-10 w-full rounded-lg overflow-hidden border border-white/5">
+                <div class="w-1/5 h-full bg-[#2B1E1A] hover:scale-110 transition-transform"></div>
+                <div class="w-1/5 h-full bg-[#E8D4B2] hover:scale-110 transition-transform"></div>
+                <div class="w-1/5 h-full bg-[#DDA7A5] hover:scale-110 transition-transform"></div>
+                <div class="w-1/5 h-full bg-[#FAF0EE] hover:scale-110 transition-transform"></div>
+                <div class="w-1/5 h-full bg-[#2A2927] hover:scale-110 transition-transform"></div>
+              </div>
+            </button>
+
+            <!-- Palette 3: Earthy Sage Green -->
+            <button onclick="applyPalette(2)" id="btn-p2" class="w-full text-left p-4 rounded-xl border border-white/5 bg-amber-950/5 hover:bg-amber-950/40 transition-all duration-300 group">
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-serif text-lg font-medium text-amber-100 group-hover:text-[#D4AF37] transition-colors">3. Earthy Sage & Bronze</span>
+                <span class="text-xs bg-emerald-500/10 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/20">ธรรมชาติ ออร์แกนิก</span>
+              </div>
+              <p class="text-xs text-amber-100/50 mb-3">ผสานพลังธรรมชาติด้วยสีเขียวใบเสจหม่น ให้ความรู้สึกออร์แกนิก อบอุ่น ผ่อนคลาย แต่ยังคงเปี่ยมด้วยคุณค่า</p>
+              <div class="flex h-10 w-full rounded-lg overflow-hidden border border-white/5">
+                <div class="w-1/5 h-full bg-[#5C4033] hover:scale-110 transition-transform"></div>
+                <div class="w-1/5 h-full bg-[#A38143] hover:scale-110 transition-transform"></div>
+                <div class="w-1/5 h-full bg-[#8FBC8F] hover:scale-110 transition-transform"></div>
+                <div class="w-1/5 h-full bg-[#F5ECE1] hover:scale-110 transition-transform"></div>
+                <div class="w-1/5 h-full bg-[#1F1E1D] hover:scale-110 transition-transform"></div>
+              </div>
+            </button>
+
+            <!-- Palette 4: Midnight Luxury -->
+            <button onclick="applyPalette(3)" id="btn-p3" class="w-full text-left p-4 rounded-xl border border-white/5 bg-amber-950/5 hover:bg-amber-950/40 transition-all duration-300 group">
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-serif text-lg font-medium text-amber-100 group-hover:text-[#D4AF37] transition-colors">4. Midnight Mystery</span>
+                <span class="text-xs bg-indigo-500/10 text-indigo-300 px-2 py-0.5 rounded border border-indigo-500/20">สุขุม ลึกลับ มีพลัง</span>
+              </div>
+              <p class="text-xs text-amber-100/50 mb-3">เฉดสีน้ำเงินเข้มหรูหราเข้ากับสีทองเปล่งประกาย สื่อถึงความน่าเชื่อถือ ลุ่มลึก ดั่งทองในค่ำคืนมืดมิด</p>
+              <div class="flex h-10 w-full rounded-lg overflow-hidden border border-white/5">
+                <div class="w-1/5 h-full bg-[#1A1110] hover:scale-110 transition-transform"></div>
+                <div class="w-1/5 h-full bg-[#C5A059] hover:scale-110 transition-transform"></div>
+                <div class="w-1/5 h-full bg-[#0F1B29] hover:scale-110 transition-transform"></div>
+                <div class="w-1/5 h-full bg-[#1E1E1E] hover:scale-110 transition-transform"></div>
+                <div class="w-1/5 h-full bg-[#F5F5F7] hover:scale-110 transition-transform"></div>
+              </div>
+            </button>
+
+            <!-- Palette 5: Sunset Radiance -->
+            <button onclick="applyPalette(4)" id="btn-p4" class="w-full text-left p-4 rounded-xl border border-white/5 bg-amber-950/5 hover:bg-amber-950/40 transition-all duration-300 group">
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-serif text-lg font-medium text-amber-100 group-hover:text-[#D4AF37] transition-colors">5. Sunset Radiance</span>
+                <span class="text-xs bg-orange-500/10 text-orange-300 px-2 py-0.5 rounded border border-orange-500/20">อบอุ่น เจิดจรัส</span>
+              </div>
+              <p class="text-xs text-amber-100/50 mb-3">ดึงสีส้มดินเผา (Terracotta) มาผสมผสานเพื่อแสดงถึงพลัง พลังงานบวก และสีสันแห่งความมีชีวิตชีวาของท้องฟ้าพระอาทิตย์ตก</p>
+              <div class="flex h-10 w-full rounded-lg overflow-hidden border border-white/5">
+                <div class="w-1/5 h-full bg-[#4E2A14] hover:scale-110 transition-transform"></div>
+                <div class="w-1/5 h-full bg-[#FFD700] hover:scale-110 transition-transform"></div>
+                <div class="w-1/5 h-full bg-[#E07A5F] hover:scale-110 transition-transform"></div>
+                <div class="w-1/5 h-full bg-[#FAF9F6] hover:scale-110 transition-transform"></div>
+                <div class="w-1/5 h-full bg-[#3D3A45] hover:scale-110 transition-transform"></div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Custom Color Picker Section -->
+        <div class="glass-card rounded-2xl p-6 shadow-xl">
+          <h2 class="font-serif text-xl font-normal text-amber-100 mb-4 flex items-center gap-3">
+            <i class="fa-solid fa-sliders text-[#D4AF37]"></i> ออกแบบจานสีของคุณเอง
+          </h2>
+          <div class="grid grid-cols-3 gap-4">
+            <div class="flex flex-col items-center">
+              <label class="text-xs text-amber-100/60 mb-2">น้ำตาลหลัก</label>
+              <input type="color" id="custom-brown" value="#3E2723" oninput="updateCustomColors()" class="w-12 h-12 rounded-lg cursor-pointer border border-[#D4AF37]/30 bg-transparent">
+              <span class="text-[10px] mt-1 font-mono text-amber-200/80" id="hex-brown">#3E2723</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <label class="text-xs text-amber-100/60 mb-2">ทองหลัก</label>
+              <input type="color" id="custom-gold" value="#D4AF37" oninput="updateCustomColors()" class="w-12 h-12 rounded-lg cursor-pointer border border-[#D4AF37]/30 bg-transparent">
+              <span class="text-[10px] mt-1 font-mono text-amber-200/80" id="hex-gold">#D4AF37</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <label class="text-xs text-amber-100/60 mb-2">สีคู่ขนาน</label>
+              <input type="color" id="custom-accent" value="#0F5257" oninput="updateCustomColors()" class="w-12 h-12 rounded-lg cursor-pointer border border-[#D4AF37]/30 bg-transparent">
+              <span class="text-[10px] mt-1 font-mono text-amber-200/80" id="hex-accent">#0F5257</span>
+            </div>
+          </div>
+          <button onclick="applyCustomPalette()" class="w-full mt-5 py-2.5 bg-gradient-to-r from-[#8B5A2B] to-[#D4AF37] hover:from-[#A06C3B] hover:to-[#E5BF4A] text-black font-semibold rounded-lg text-sm transition-all duration-300 shadow-md">
+            จำลองสีแบบกำหนดเอง
+          </button>
+        </div>
+      </div>
+
+      <!-- Right side: Live Preview Canvas (7 columns on desktop) -->
+      <div class="lg:col-span-7 space-y-6">
+        
+        <!-- Palette Swatch Details -->
+        <div class="glass-card rounded-2xl p-6 shadow-xl relative overflow-hidden">
+          <div class="flex justify-between items-center mb-4 border-b border-[#D4AF37]/20 pb-4">
+            <div>
+              <h3 class="font-serif text-2xl font-light text-amber-100" id="selected-title">Royal Emerald Luxury</h3>
+              <p class="text-xs text-amber-200/60 mt-1">คลิกที่แถบสีเพื่อคัดลอก Hex Code ไปใช้งาน</p>
+            </div>
+            <div class="text-right">
+              <span class="text-xs text-[#D4AF37] font-semibold tracking-wider block uppercase">Current Colors</span>
+            </div>
+          </div>
+
+          <!-- Color Swatch Big Bars -->
+          <div class="grid grid-cols-5 gap-3 mb-6" id="big-swatch-container">
+            <!-- Swatch 1: Primary Brown -->
+            <div onclick="copyToClipboard('#3E2723', 'color-1')" class="color-swatch-hover cursor-pointer relative group flex flex-col items-center p-2 bg-[#0E0704] border border-white/5 rounded-xl transition-all duration-300 hover:border-[#D4AF37]/50">
+              <div id="swatch-color-1" class="w-full aspect-square rounded-lg mb-2 shadow-inner" style="background-color: #3E2723"></div>
+              <span class="text-[10px] text-amber-200/60 uppercase font-semibold">Brown</span>
+              <span id="swatch-hex-1" class="text-xs font-mono text-amber-100 font-medium">#3E2723</span>
+              <span id="copy-msg-1" class="absolute -top-8 bg-black/85 text-xs text-[#D4AF37] px-2 py-1 rounded opacity-0 transition-opacity pointer-events-none border border-[#D4AF37]/30">Copied!</span>
+            </div>
+            <!-- Swatch 2: Gold -->
+            <div onclick="copyToClipboard('#D4AF37', 'color-2')" class="color-swatch-hover cursor-pointer relative group flex flex-col items-center p-2 bg-[#0E0704] border border-white/5 rounded-xl transition-all duration-300 hover:border-[#D4AF37]/50">
+              <div id="swatch-color-2" class="w-full aspect-square rounded-lg mb-2 shadow-inner" style="background-color: #D4AF37"></div>
+              <span class="text-[10px] text-amber-200/60 uppercase font-semibold">Gold</span>
+              <span id="swatch-hex-2" class="text-xs font-mono text-amber-100 font-medium">#D4AF37</span>
+              <span id="copy-msg-2" class="absolute -top-8 bg-black/85 text-xs text-[#D4AF37] px-2 py-1 rounded opacity-0 transition-opacity pointer-events-none border border-[#D4AF37]/30">Copied!</span>
+            </div>
+            <!-- Swatch 3: Accent -->
+            <div onclick="copyToClipboard('#0F5257', 'color-3')" class="color-swatch-hover cursor-pointer relative group flex flex-col items-center p-2 bg-[#0E0704] border border-white/5 rounded-xl transition-all duration-300 hover:border-[#D4AF37]/50">
+              <div id="swatch-color-3" class="w-full aspect-square rounded-lg mb-2 shadow-inner" style="background-color: #0F5257"></div>
+              <span class="text-[10px] text-amber-200/60 uppercase font-semibold">Accent</span>
+              <span id="swatch-hex-3" class="text-xs font-mono text-amber-100 font-medium">#0F5257</span>
+              <span id="copy-msg-3" class="absolute -top-8 bg-black/85 text-xs text-[#D4AF37] px-2 py-1 rounded opacity-0 transition-opacity pointer-events-none border border-[#D4AF37]/30">Copied!</span>
+            </div>
+            <!-- Swatch 4: Neutral BG -->
+            <div onclick="copyToClipboard('#FAF6EE', 'color-4')" class="color-swatch-hover cursor-pointer relative group flex flex-col items-center p-2 bg-[#0E0704] border border-white/5 rounded-xl transition-all duration-300 hover:border-[#D4AF37]/50">
+              <div id="swatch-color-4" class="w-full aspect-square rounded-lg mb-2 shadow-inner" style="background-color: #FAF6EE border: 1px solid rgba(0,0,0,0.1)"></div>
+              <span class="text-[10px] text-amber-200/60 uppercase font-semibold">BG Light</span>
+              <span id="swatch-hex-4" class="text-xs font-mono text-amber-100 font-medium">#FAF6EE</span>
+              <span id="copy-msg-4" class="absolute -top-8 bg-black/85 text-xs text-[#D4AF37] px-2 py-1 rounded opacity-0 transition-opacity pointer-events-none border border-[#D4AF37]/30">Copied!</span>
+            </div>
+            <!-- Swatch 5: Text/Dark -->
+            <div onclick="copyToClipboard('#1F1E1D', 'color-5')" class="color-swatch-hover cursor-pointer relative group flex flex-col items-center p-2 bg-[#0E0704] border border-white/5 rounded-xl transition-all duration-300 hover:border-[#D4AF37]/50">
+              <div id="swatch-color-5" class="w-full aspect-square rounded-lg mb-2 shadow-inner" style="background-color: #1F1E1D"></div>
+              <span class="text-[10px] text-amber-200/60 uppercase font-semibold">BG Dark</span>
+              <span id="swatch-hex-5" class="text-xs font-mono text-amber-100 font-medium">#1F1E1D</span>
+              <span id="copy-msg-5" class="absolute -top-8 bg-black/85 text-xs text-[#D4AF37] px-2 py-1 rounded opacity-0 transition-opacity pointer-events-none border border-[#D4AF37]/30">Copied!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Visual Simulation Canvas -->
+        <div class="glass-card rounded-2xl p-6 shadow-xl relative">
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="font-serif text-xl font-normal text-amber-100 flex items-center gap-2">
+              <i class="fa-solid fa-laptop-code text-[#D4AF37]"></i> บอร์ดจำลองจำลองการออกแบบจริง
+            </h3>
+            <div class="flex gap-2">
+              <button onclick="togglePreviewDevice('mobile')" id="btn-device-mobile" class="px-3 py-1 bg-amber-950/30 text-amber-200/60 hover:text-[#D4AF37] border border-white/5 rounded text-xs transition-all">
+                <i class="fa-solid fa-mobile-screen"></i> Mobile
+              </button>
+              <button onclick="togglePreviewDevice('desktop')" id="btn-device-desktop" class="px-3 py-1 bg-[#D4AF37] text-black border border-[#D4AF37] rounded text-xs font-semibold transition-all">
+                <i class="fa-solid fa-desktop"></i> Desktop
+              </button>
+            </div>
+          </div>
+
+          <!-- Preview Wrapper simulating a workspace -->
+          <div id="preview-wrapper" class="w-full transition-all duration-500 overflow-hidden mx-auto rounded-xl border border-[#D4AF37]/20 shadow-2xl">
+            <!-- Simulated website container -->
+            <div id="preview-canvas" class="preview-container w-full bg-[var(--bg-neutral)] text-[var(--text)] transition-colors duration-500 overflow-y-auto max-h-[500px]" style="--p-brown: #3E2723; --p-gold: #D4AF37; --accent: #0F5257; --bg-neutral: #FAF6EE; --bg-card: #FFFFFF; --text: #1F1E1D;">
+              
+              <!-- 1. Mockup Header -->
+              <nav class="border-b border-black/5 px-6 py-4 flex justify-between items-center bg-white/70 backdrop-blur-md sticky top-0 z-10" style="background-color: var(--bg-card); border-color: rgba(0,0,0,0.06);">
+                <div class="font-serif font-semibold tracking-wider text-sm sm:text-base cursor-default flex items-center gap-1.5" style="color: var(--p-brown)">
+                  <span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color: var(--p-gold)"></span>
+                  LUXE BEAUTY
+                </div>
+                <div class="hidden sm:flex gap-6 text-xs font-medium tracking-wide uppercase" style="color: var(--text)">
+                  <a class="hover:opacity-75 transition-opacity cursor-pointer">Collections</a>
+                  <a class="hover:opacity-75 transition-opacity cursor-pointer">About</a>
+                  <a class="hover:opacity-75 transition-opacity cursor-pointer">Artistry</a>
+                </div>
+                <button class="text-xs uppercase font-semibold tracking-wider px-4 py-2 border rounded-full transition-transform hover:scale-105" style="border-color: var(--p-gold); color: var(--p-brown); background-color: var(--bg-neutral)">
+                  Book Now
+                </button>
+              </nav>
+
+              <!-- 2. Mockup Hero Section -->
+              <div class="py-12 px-6 sm:px-8 text-center relative overflow-hidden" style="background-color: var(--bg-neutral)">
+                <div class="absolute -top-10 -left-10 w-32 h-32 rounded-full opacity-10 filter blur-xl" style="background-color: var(--accent)"></div>
+                
+                <span class="text-[10px] tracking-[0.25em] font-semibold uppercase block mb-2" style="color: var(--accent)">Premium Cosmetology</span>
+                <h4 class="font-serif text-3xl sm:text-4xl font-light tracking-wide mb-3 leading-tight" style="color: var(--p-brown)">
+                  Enhance Your <br> Natural Elegance
+                </h4>
+                <p class="text-xs max-w-sm mx-auto opacity-75 font-light leading-relaxed mb-6" style="color: var(--text)">
+                  สัมผัสศาสตร์แห่งศิลปะการแต่งหน้าสไตล์ลักชัวรี ที่พร้อมรังสรรค์ความงามอันเป็นเอกลักษณ์เฉพาะตัวคุณ
+                </p>
+                <div class="flex justify-center gap-4">
+                  <button class="text-xs font-medium tracking-wider px-6 py-2.5 rounded-lg shadow-md hover:shadow-lg transition-all" style="background-color: var(--p-gold); color: var(--bg-card)">
+                    ชมคอลเลกชัน
+                  </button>
+                  <button class="text-xs font-medium tracking-wider px-6 py-2.5 border rounded-lg hover:bg-black/5 transition-all" style="border-color: var(--p-brown); color: var(--p-brown)">
+                    นัดหมายบริการ
+                  </button>
+                </div>
+              </div>
+
+              <!-- 3. Mockup Interactive Cards & Layout -->
+              <div class="px-6 py-8 grid grid-cols-1 sm:grid-cols-2 gap-6 bg-black/5" style="background-color: rgba(0,0,0,0.02)">
+                
+                <!-- Product Card -->
+                <div class="rounded-xl p-4 shadow-sm border border-black/5" style="background-color: var(--bg-card); border-color: rgba(0,0,0,0.05);">
+                  <div class="w-full aspect-[4/3] rounded-lg mb-3 flex items-center justify-center relative overflow-hidden" style="background-color: var(--bg-neutral)">
+                    <!-- Simulated Product Graphic -->
+                    <div class="w-12 h-20 rounded-md relative flex flex-col justify-between items-center p-1.5 shadow-md border" style="background: linear-gradient(135deg, var(--p-brown), #000); border-color: var(--p-gold)">
+                      <div class="w-8 h-1 rounded-sm" style="background-color: var(--p-gold)"></div>
+                      <div class="text-[6px] tracking-widest text-center" style="color: var(--p-gold)">AURELIA</div>
+                      <div class="w-6 h-6 rounded-full border flex items-center justify-center" style="border-color: var(--p-gold)">
+                        <i class="fa-solid fa-signature text-[8px]" style="color: var(--p-gold)"></i>
+                      </div>
+                    </div>
+                    <!-- Accent Orb in graphic -->
+                    <div class="absolute bottom-2 right-2 w-4 h-4 rounded-full opacity-40" style="background-color: var(--accent)"></div>
+                  </div>
+                  <div class="flex justify-between items-start mb-2">
+                    <h5 class="text-xs font-semibold" style="color: var(--p-brown)">Serum Foundation</h5>
+                    <span class="text-xs font-bold font-mono" style="color: var(--accent)">฿2,450</span>
+                  </div>
+                  <p class="text-[10px] opacity-75 font-light mb-3" style="color: var(--text)">ครีมรองพื้นสูตรหรูหรา มอบฟินิชงานผิวแบบธรรมชาติเปล่งประกายโกลว์</p>
+                  <button class="w-full text-center text-[10px] uppercase font-bold tracking-wider py-2 rounded-md transition-colors" style="background-color: var(--bg-neutral); color: var(--p-brown); border: 1px solid var(--p-gold)">
+                    Add to Bag
+                  </button>
+                </div>
+
+                <!-- Artist Info Card -->
+                <div class="rounded-xl p-5 shadow-sm border flex flex-col justify-between" style="background-color: var(--bg-card); border-color: rgba(0,0,0,0.05); color: var(--text);">
+                  <div>
+                    <span class="text-[8px] uppercase tracking-widest font-semibold px-2 py-0.5 rounded-full inline-block mb-3" style="background-color: var(--bg-neutral); color: var(--accent);">
+                      About Artistry
+                    </span>
+                    <h5 class="font-serif text-lg font-light mb-2 leading-snug" style="color: var(--p-brown)">
+                      "ความงามไม่ได้มาจากการแต่งแต้มสีสัน แต่มาจากการเผยประกายในตัวคุณ"
+                    </h5>
+                    <p class="text-[10px] opacity-75 font-light leading-relaxed mb-4">
+                      ผู้เชี่ยวชาญด้านการแต่งหน้าและการวิเคราะห์สีผิว (Color Analysis) เพื่อดึงจุดเด่นของโครงหน้าคุณให้สง่างามและสมบูรณ์แบบที่สุด
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-3 border-t pt-3" style="border-color: rgba(0,0,0,0.06);">
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-serif font-bold text-white shadow-inner" style="background-color: var(--p-brown)">
+                      AB
+                    </div>
+                    <div>
+                      <div class="text-xs font-semibold" style="color: var(--p-brown)">Aurelia Beau</div>
+                      <div class="text-[9px] opacity-60">Founder & Chief Makeup Artist</div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- 4. Footer Section -->
+              <footer class="py-6 px-6 text-center border-t text-[10px] font-light" style="background-color: var(--bg-card); border-color: rgba(0,0,0,0.06); color: var(--text)">
+                <div class="font-serif font-semibold tracking-wider mb-2" style="color: var(--p-brown)">LUXE BEAUTY ARTISTRY</div>
+                <p class="opacity-50">© 2026 Aurelia Beau Portfolio. All colors synchronized.</p>
+              </footer>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Design Theory & Recommendations Section -->
+    <section class="mt-16 glass-card rounded-3xl p-8 sm:p-12 shadow-2xl relative">
+      <div class="absolute top-0 right-1/4 w-40 h-40 bg-[#D4AF37]/5 rounded-full blur-[80px] pointer-events-none"></div>
+      
+      <h2 class="font-serif text-3xl font-normal text-amber-100 mb-6 flex items-center gap-3 pb-3 border-b border-[#D4AF37]/20">
+        <i class="fa-solid fa-graduation-cap text-[#D4AF37]"></i> คำแนะนำการใช้สี น้ำตาล-ทอง ในงานออกแบบ
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- 1. The 60-30-10 Rule -->
+        <div class="bg-amber-950/20 p-6 rounded-2xl border border-white/5">
+          <div class="w-10 h-10 rounded-full bg-amber-500/10 flex items-center justify-center mb-4 border border-amber-500/20">
+            <span class="text-[#D4AF37] font-bold text-lg font-mono">1</span>
+          </div>
+          <h3 class="font-serif text-xl text-amber-100 mb-3">กฎสัดส่วนสี 60-30-10</h3>
+          <p class="text-xs text-amber-100/70 leading-relaxed font-light">
+            ในการออกแบบระดับพรีเมียม แนะนำให้ใช้ <strong class="text-amber-200">สีครีม/สีขาวหม่น (60%)</strong> เป็นพื้นหลังหลักเพื่อความโปร่งตา 
+            ตามด้วย <strong class="text-amber-200">สีน้ำตาล (30%)</strong> เป็นสีรองของโครงสร้างหลัก (การ์ด, แถบเมนู, ฟอนต์หัวเรื่อง) 
+            และใช้ <strong class="text-amber-200">สีทอง (10%)</strong> เฉพาะจุดเน้นสำคัญ เช่น ปุ่ม Action, แถบไฮไลต์ หรือไอคอนเด่น
+          </p>
+        </div>
+
+        <!-- 2. Choosing Gold Tones -->
+        <div class="bg-amber-950/20 p-6 rounded-2xl border border-white/5">
+          <div class="w-10 h-10 rounded-full bg-amber-500/10 flex items-center justify-center mb-4 border border-amber-500/20">
+            <span class="text-[#D4AF37] font-bold text-lg font-mono">2</span>
+          </div>
+          <h3 class="font-serif text-xl text-amber-100 mb-3">การเลือกคู่โทนร้อน/เย็น</h3>
+          <p class="text-xs text-amber-100/70 leading-relaxed font-light">
+            สีทองเป็นตัวแทนของความเปล่งประกาย หากใช้ทองโทนสว่างเฉดสด (Bright Yellow Gold) คู่กับสีน้ำตาลแก่ จะมอบบรรยากาศหรูหราแบบฉูดฉาดโมเดิร์น 
+            แต่หากต้องการบรรยากาศลักชัวรีแนวร่วมสมัย มินิมอล อบอุ่น และคลาสสิก ให้เลือกสี <strong class="text-amber-200">ทองแชมเปญ (Champagne Gold)</strong> 
+            หรือ <strong class="text-amber-200">สีทองบรอนซ์หม่น (Antique/Bronze Gold)</strong> 
+          </p>
+        </div>
+
+        <!-- 3. Contrasting Accents -->
+        <div class="bg-amber-950/20 p-6 rounded-2xl border border-white/5">
+          <div class="w-10 h-10 rounded-full bg-amber-500/10 flex items-center justify-center mb-4 border border-amber-500/20">
+            <span class="text-[#D4AF37] font-bold text-lg font-mono">3</span>
+          </div>
+          <h3 class="font-serif text-xl text-amber-100 mb-3">สีคู่ขนานสำคัญ (Accent)</h3>
+          <p class="text-xs text-amber-100/70 leading-relaxed font-light">
+            สีน้ำตาลและสีทองคือโทนอุ่น การนำเข้าสีโทนเย็นเข้ม เช่น <strong class="text-amber-200">สีเขียวมรกต (Emerald Green)</strong> 
+            หรือ <strong class="text-amber-200">สีน้ำเงินเนวี่ (Navy Blue)</strong> จะทำให้งานดีไซน์ไม่ดูเรียบจนเกินไป มีเสน่ห์ ลุ่มลึก และสะดุดตาอย่างเหลือเชื่อ 
+            ในทางกลับกัน สีชมพูพาสเทล/ชมพูหุ่นจะช่วยลดทอนความทางการและเพิ่มความเป็นมิตร
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Toast Notification Template -->
+  <div id="toast" class="fixed bottom-6 right-6 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 z-50">
+    <div class="bg-[#1E1410] border border-[#D4AF37] text-[#FAF6EE] px-4 py-3 rounded-lg shadow-xl flex items-center gap-3">
+      <i class="fa-solid fa-circle-check text-green-400"></i>
+      <span class="text-sm font-medium" id="toast-text">คัดลอกรหัสสีแล้ว!</span>
+    </div>
+  </div>
+
+  <!-- Footer Info -->
+  <footer class="mt-20 text-center text-amber-200/30 text-xs border-t border-[#D4AF37]/10 pt-8">
+    <p>Brown & Gold Luxury Color Palette Design Tool — Designed for Beauty, Fashion and High-end Branding</p>
+  </footer>
+
+  <script>
+    // Palettes collection
+    const palettes = [
+      {
+        title: "Royal Emerald Luxury",
+        brown: "#3E2723",
+        gold: "#D4AF37",
+        accent: "#0F5257",
+        bgNeutral: "#FAF6EE",
+        bgCard: "#FFFFFF",
+        text: "#1F1E1D"
+      },
+      {
+        title: "Rose Gold Romance",
+        brown: "#2B1E1A",
+        gold: "#E8D4B2",
+        accent: "#DDA7A5",
+        bgNeutral: "#FDF8F7",
+        bgCard: "#FAF0EE",
+        text: "#2A2927"
+      },
+      {
+        title: "Earthy Sage & Bronze",
+        brown: "#5C4033",
+        gold: "#A38143",
+        accent: "#8FBC8F",
+        bgNeutral: "#F5ECE1",
+        bgCard: "#EAE0D3",
+        text: "#1F1E1D"
+      },
+      {
+        title: "Midnight Mystery",
+        brown: "#1A1110",
+        gold: "#C5A059",
+        accent: "#0F1B29",
+        bgNeutral: "#121212",
+        bgCard: "#1E1E1E",
+        text: "#F5F5F7"
+      },
+      {
+        title: "Sunset Radiance",
+        brown: "#4E2A14",
+        gold: "#FFD700",
+        accent: "#E07A5F",
+        bgNeutral: "#FAF9F6",
+        bgCard: "#F4F1DE",
+        text: "#3D3A45"
+      }
+    ];
+
+    let currentActiveIdx = 0;
+
+    // Apply specific palette
+    function applyPalette(index) {
+      currentActiveIdx = index;
+      const palette = palettes[index];
+      
+      // Update heading
+      document.getElementById('selected-title').innerText = palette.title;
+
+      // Update Swatches UI
+      updateSwatches(palette.brown, palette.gold, palette.accent, palette.bgNeutral, palette.bgCard);
+
+      // Apply to simulated canvas CSS variables
+      const canvas = document.getElementById('preview-canvas');
+      canvas.style.setProperty('--p-brown', palette.brown);
+      canvas.style.setProperty('--p-gold', palette.gold);
+      canvas.style.setProperty('--accent', palette.accent);
+      canvas.style.setProperty('--bg-neutral', palette.bgNeutral);
+      canvas.style.setProperty('--bg-card', palette.bgCard);
+      canvas.style.setProperty('--text', palette.text);
+
+      // Update color pickers inputs
+      document.getElementById('custom-brown').value = palette.brown;
+      document.getElementById('custom-gold').value = palette.gold;
+      document.getElementById('custom-accent').value = palette.accent;
+      
+      document.getElementById('hex-brown').innerText = palette.brown.toUpperCase();
+      document.getElementById('hex-gold').innerText = palette.gold.toUpperCase();
+      document.getElementById('hex-accent').innerText = palette.accent.toUpperCase();
+
+      // Update active state in buttons list
+      for (let i = 0; i < 5; i++) {
+        const btn = document.getElementById(`btn-p${i}`);
+        if (i === index) {
+          btn.classList.add('border-[#D4AF37]/30', 'bg-amber-950/20', 'ring-2', 'ring-[#D4AF37]', 'ring-offset-2', 'ring-offset-[#0E0704]');
+          btn.classList.remove('border-white/5', 'bg-amber-950/5');
+        } else {
+          btn.classList.remove('border-[#D4AF37]/30', 'bg-amber-950/20', 'ring-2', 'ring-[#D4AF37]', 'ring-offset-2', 'ring-offset-[#0E0704]');
+          btn.classList.add('border-white/5', 'bg-amber-950/5');
+        }
+      }
+    }
+
+    // Dynamic Swatches update
+    function updateSwatches(brown, gold, accent, bg, card) {
+      document.getElementById('swatch-color-1').style.backgroundColor = brown;
+      document.getElementById('swatch-hex-1').innerText = brown.toUpperCase();
+      
+      document.getElementById('swatch-color-2').style.backgroundColor = gold;
+      document.getElementById('swatch-hex-2').innerText = gold.toUpperCase();
+
+      document.getElementById('swatch-color-3').style.backgroundColor = accent;
+      document.getElementById('swatch-hex-3').innerText = accent.toUpperCase();
+
+      document.getElementById('swatch-color-4').style.backgroundColor = bg;
+      document.getElementById('swatch-hex-4').innerText = bg.toUpperCase();
+
+      document.getElementById('swatch-color-5').style.backgroundColor = card;
+      document.getElementById('swatch-hex-5').innerText = card.toUpperCase();
+    }
+
+    // Input handlers for custom colors
+    function updateCustomColors() {
+      const brown = document.getElementById('custom-brown').value;
+      const gold = document.getElementById('custom-gold').value;
+      const accent = document.getElementById('custom-accent').value;
+
+      document.getElementById('hex-brown').innerText = brown.toUpperCase();
+      document.getElementById('hex-gold').innerText = gold.toUpperCase();
+      document.getElementById('hex-accent').innerText = accent.toUpperCase();
+    }
+
+    // Apply custom color picker selections
+    function applyCustomPalette() {
+      const brown = document.getElementById('custom-brown').value;
+      const gold = document.getElementById('custom-gold').value;
+      const accent = document.getElementById('custom-accent').value;
+      
+      // Attempt to guess text color based on BG brightness (rough estimation)
+      // Since it's a custom visualization, we'll keep the light bg template
+      const bg = "#FAF6EE"; 
+      const card = "#FFFFFF";
+      const text = "#1F1E1D";
+
+      document.getElementById('selected-title').innerText = "Custom Designed Palette";
+
+      updateSwatches(brown, gold, accent, bg, card);
+
+      const canvas = document.getElementById('preview-canvas');
+      canvas.style.setProperty('--p-brown', brown);
+      canvas.style.setProperty('--p-gold', gold);
+      canvas.style.setProperty('--accent', accent);
+      canvas.style.setProperty('--bg-neutral', bg);
+      canvas.style.setProperty('--bg-card', card);
+      canvas.style.setProperty('--text', text);
+
+      // Remove active rings from default presets
+      for (let i = 0; i < 5; i++) {
+        const btn = document.getElementById(`btn-p${i}`);
+        btn.classList.remove('border-[#D4AF37]/30', 'bg-amber-950/20', 'ring-2', 'ring-[#D4AF37]', 'ring-offset-2', 'ring-offset-[#0E0704]');
+        btn.classList.add('border-white/5', 'bg-amber-950/5');
+      }
+    }
+
+    // Device mockup toggler
+    function togglePreviewDevice(mode) {
+      const wrapper = document.getElementById('preview-wrapper');
+      const btnMobile = document.getElementById('btn-device-mobile');
+      const btnDesktop = document.getElementById('btn-device-desktop');
+
+      if (mode === 'mobile') {
+        wrapper.classList.remove('max-w-full');
+        wrapper.classList.add('max-w-[360px]');
+        
+        btnMobile.classList.remove('bg-amber-950/30', 'text-amber-200/60');
+        btnMobile.classList.add('bg-[#D4AF37]', 'text-black', 'font-semibold');
+        
+        btnDesktop.classList.remove('bg-[#D4AF37]', 'text-black', 'font-semibold');
+        btnDesktop.classList.add('bg-amber-950/30', 'text-amber-200/60');
+      } else {
+        wrapper.classList.remove('max-w-[360px]');
+        wrapper.classList.add('max-w-full');
+        
+        btnDesktop.classList.remove('bg-amber-950/30', 'text-amber-200/60');
+        btnDesktop.classList.add('bg-[#D4AF37]', 'text-black', 'font-semibold');
+        
+        btnMobile.classList.remove('bg-[#D4AF37]', 'text-black', 'font-semibold');
+        btnMobile.classList.add('bg-amber-950/30', 'text-amber-200/60');
+      }
+    }
+
+    // Copy to clipboard helper
+    function copyToClipboard(text, id) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(`คัดลอกสี ${text.toUpperCase()} ไปยัง Clipboard สำเร็จ!`);
+      }).catch(err => {
+        console.error('Failed to copy: ', err);
+      });
+    }
+
+    // Toast control
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      
+      toastText.innerText = message;
+      toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
