@@ -1,3 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream-50: #FDFDFB;
+  --color-cream-100: #FAF6EE;
+  --color-cream-200: #F5ECE1;
+  --color-cream-300: #EAE0D3;
+
+  --color-brown-50: #FDFBF7;
+  --color-brown-100: #FAF4EB;
+  --color-brown-200: #F2E5D5;
+  --color-brown-300: #E2CCB5;
+  --color-brown-400: #CEAC8E;
+  --color-brown-500: #B58B67;
+  --color-brown-600: #99714D;
+  --color-brown-700: #7F5C3E;
+  --color-brown-800: #5C402B;
+  --color-brown-950: #301F12;
+
+  --color-gold-50: #FAF7EF;
+  --color-gold-100: #F4EBD5;
+  --color-gold-200: #E9D6AA;
+  --color-gold-300: #DEC180;
+  --color-gold-400: #D3AC56;
+  --color-gold-500: #D4AF37;
+  --color-gold-600: #A38143;
+  --color-gold-700: #846633;
+  --color-gold-800: #654E24;
+  --color-gold-900: #473617;
+
+  --color-charcoal-50: #F8F7F6;
+  --color-charcoal-700: #5A5550;
+  --color-charcoal-800: #3C3835;
+  --color-charcoal-900: #1E1C1A;
+  --color-charcoal-950: #100E0D;
+
+  --font-serif: "Cinzel", "Noto Serif Thai", serif;
+  --font-sans: "Montserrat", "Sarabun", sans-serif;
+
+  --animate-fade-in: fadeIn 1s ease-out forwards;
+  --animate-slide-up: slideUp 1s ease-out forwards;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes slideUp {
+    0% { transform: translateY(25px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+}
+
 /* Custom Styles for Aurelia Beau Portfolio */
 
 /* Base overrides */
@@ -60,7 +117,7 @@ h1, h2, h3, h4, h5, h6, .font-serif {
     transform: translate(-50%, -50%);
     pointer-events: none;
     z-index: 9999;
-    transition: width 0.3s, height 0.3s, background-color 0.3s;
+    transition: width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s;
   }
   .custom-cursor-dot {
     width: 4px;
@@ -71,12 +128,6 @@ h1, h2, h3, h4, h5, h6, .font-serif {
     transform: translate(-50%, -50%);
     pointer-events: none;
     z-index: 9999;
-  }
-  .hover-link:hover ~ .custom-cursor {
-    width: 40px;
-    height: 40px;
-    background-color: rgba(212, 175, 55, 0.1);
-    border-color: #D4AF37;
   }
 }
 
